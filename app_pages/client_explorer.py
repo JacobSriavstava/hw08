@@ -78,7 +78,7 @@ st.dataframe(
     width="stretch",
     height=380,
     column_config={
-        "Ending AUM": st.column_config.NumberColumn(format="dollar"),
+        "Ending AUM": st.column_config.NumberColumn("Ending AUM ($)", format="compact"),
         "AUM YoY %": st.column_config.NumberColumn(format="%.1f%%"),
         "Return YTD %": st.column_config.NumberColumn(format="%.1f%%"),
         "Benchmark YTD %": st.column_config.NumberColumn(format="%.1f%%"),

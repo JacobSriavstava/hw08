@@ -58,7 +58,7 @@ AUDIT = pd.DataFrame([
     ("62% beat their benchmark", "client_year_end()", "test_share_of_clients_beating_benchmark"),
     ("2 of 25 advisors > 2 bps below firm", "effective_fee_rate_bps() per advisor", "test_two_advisors_below_firm_fee_rate"),
 ], columns=["Number in summary", "Metric function (wildcat/metrics.py)", "Verified by"])
-st.dataframe(AUDIT, hide_index=True, width="stretch",
+st.dataframe(AUDIT, hide_index=True, width="stretch", height=35 * (len(AUDIT) + 1) + 3,
              column_config={
                  "Number in summary": st.column_config.TextColumn(width="medium"),
                  "Metric function (wildcat/metrics.py)": st.column_config.TextColumn(width="medium"),
@@ -85,7 +85,7 @@ KPIS = pd.DataFrame([
     ("Alpha signal", "Label", "Outperforming if alpha > +0.5%, Underperforming if < −0.5%, otherwise In line."),
     ("Gap vs firm (bps)", "Derived", "Advisor fee rate − firm fee rate under the same filters. ⚠️ flag below −2 bps."),
 ], columns=["KPI", "Type", "Definition"])
-st.dataframe(KPIS, hide_index=True, width="stretch",
+st.dataframe(KPIS, hide_index=True, width="stretch", height=35 * (len(KPIS) + 1) + 3,
              column_config={"Definition": st.column_config.TextColumn(width="large")})
 
 # ---------------------------------------------------------------------------

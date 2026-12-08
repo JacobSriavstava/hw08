@@ -76,10 +76,10 @@ st.dataframe(
     hide_index=True,
     width="stretch",
     column_config={
-        "Ending AUM": st.column_config.NumberColumn(format="dollar"),
+        "Ending AUM": st.column_config.NumberColumn("Ending AUM ($)", format="compact"),
         "AUM YoY": st.column_config.NumberColumn("AUM YoY %", format="%.1f%%"),
         "Clients": st.column_config.NumberColumn(format="%d"),
-        "Net Flows": st.column_config.NumberColumn(format="dollar"),
+        "Net Flows": st.column_config.NumberColumn("Net Flows ($)", format="compact"),
         "Fee rate (bps)": st.column_config.NumberColumn(format="%.1f"),
         "Gap vs firm (bps)": st.column_config.NumberColumn(
             format="%+.1f", help="Advisor fee rate minus the firm fee rate (same filters)."),
@@ -159,7 +159,7 @@ with left:
             hide_index=True,
             width="stretch",
             column_config={
-                "Ending AUM": st.column_config.NumberColumn(format="dollar"),
+                "Ending AUM": st.column_config.NumberColumn("Ending AUM ($)", format="compact"),
                 "AUM YoY": st.column_config.NumberColumn("AUM YoY %", format="%.1f%%"),
                 "Alpha": st.column_config.NumberColumn("Alpha", format="%.1f%%",
                                                        help="Blank = suspect return, excluded."),
