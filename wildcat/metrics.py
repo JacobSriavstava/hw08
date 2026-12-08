@@ -164,8 +164,10 @@ def growth_breakdown(df, year, by):
     out = pd.DataFrame(rows)
     if out.empty:
         return out
-    out["net_flows_share"] = out["net_flows"] / out["aum_change"]
-    out["market_share"] = out["market_change"] / out["aum_change"]
+    # Shares are only meaningful when there is a non-zero AUM change to split.
+    valid = out["aum_change"].notna() & (out["aum_change"] != 0)
+    out["net_flows_share"] = (out["net_flows"] / out["aum_change"]).where(valid)
+    out["market_share"] = (out["market_change"] / out["aum_change"]).where(valid)
     return out
 
 

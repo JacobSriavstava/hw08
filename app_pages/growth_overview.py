@@ -12,13 +12,14 @@ from wildcat.ui import (ABOUT_MARKET_CHANGE, BLUE, DARK_GREY, GREY, filter_capti
 year, tiers, regions = shared_filters()
 seg = segment_monthly()                       # selected tiers/regions, all years
 current = seg[seg["year"] == year]
-has_ly = (year - 1) in set(st.session_state["monthly"]["year"])
 
 st.title("Growth Overview")
 filter_caption()
 stop_if_empty(current)
 
 split = m.growth_split(seg, year)
+# Prior year for the *filtered segment*, not just the firm (Claude Code review, finding 4).
+has_ly = not pd.isna(split["ending_aum_ly"])
 
 
 # ---------------------------------------------------------------------------
@@ -47,9 +48,12 @@ def mix_title(breakdown, by, singular):
     new_money = breakdown.loc[breakdown["net_flows_share"] > 0.5, by].tolist()
     if len(names) == 1:
         return f"{names[0]} grew mostly from {'new money' if new_money else 'markets'} in {year}"
+    shares = breakdown["net_flows_share"].dropna()
+    if shares.empty:
+        return f"Growth by {singular} in {year}"
     if not new_money:
-        low = round(breakdown["net_flows_share"].min() * 100)
-        high = round(breakdown["net_flows_share"].max() * 100)
+        low = round(shares.min() * 100)
+        high = round(shares.max() * 100)
         share = f"{low}%" if low == high else f"{low}–{high}%"
         return f"Every {singular} grew mostly from markets; new money was only {share}"
     if len(new_money) == len(names):
